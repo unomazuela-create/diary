@@ -1,0 +1,6 @@
+{
+  "name": "Pulsebook",
+  "description": "A creator-governed social network where members sign in with Google, share photos and videos, react, comment, reshare, follow, add friends, and broadcast live video to their profiles.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

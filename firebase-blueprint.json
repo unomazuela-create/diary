@@ -1,0 +1,818 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public social profile for a registered user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "workplace": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "coverURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member", "moderator", "creator"]
+        },
+        "isVerified": {
+          "type": "boolean"
+        },
+        "isSuspended": {
+          "type": "boolean"
+        },
+        "followerCount": {
+          "type": "integer"
+        },
+        "followingCount": {
+          "type": "integer"
+        },
+        "friendCount": {
+          "type": "integer"
+        },
+        "themeColor": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "widgets": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "bio",
+        "location",
+        "workplace",
+        "photoURL",
+        "coverURL",
+        "role",
+        "isVerified",
+        "isSuspended",
+        "followerCount",
+        "followingCount",
+        "friendCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing private user metadata such as email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Moderator/Admin grant record managed exclusively by the platform creator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration controlled by the app creator.",
+      "type": "object",
+      "properties": {
+        "platformName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "announcement": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "registrationOpen": {
+          "type": "boolean"
+        },
+        "allowMediaPosts": {
+          "type": "boolean"
+        },
+        "allowLiveStreaming": {
+          "type": "boolean"
+        },
+        "creatorDomain": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9.\\-_]*$"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "platformName",
+        "announcement",
+        "registrationOpen",
+        "allowMediaPosts",
+        "allowLiveStreaming",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "User feed post supporting text, photo, video, live stream, and reshared posts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "authorVerified": {
+          "type": "boolean"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["none", "image", "video", "live"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "liveStreamId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sharedPostId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sharedAuthorName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sharedContent": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sharedMediaType": {
+          "type": "string",
+          "enum": ["none", "image", "video", "live"]
+        },
+        "sharedMediaUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "only_me"]
+        },
+        "isPinned": {
+          "type": "boolean"
+        },
+        "reactionCount": {
+          "type": "integer"
+        },
+        "likeCount": {
+          "type": "integer"
+        },
+        "loveCount": {
+          "type": "integer"
+        },
+        "hahaCount": {
+          "type": "integer"
+        },
+        "wowCount": {
+          "type": "integer"
+        },
+        "sadCount": {
+          "type": "integer"
+        },
+        "angryCount": {
+          "type": "integer"
+        },
+        "commentCount": {
+          "type": "integer"
+        },
+        "shareCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "authorAvatar",
+        "authorVerified",
+        "content",
+        "mediaType",
+        "mediaUrl",
+        "liveStreamId",
+        "sharedPostId",
+        "sharedAuthorName",
+        "sharedContent",
+        "sharedMediaType",
+        "sharedMediaUrl",
+        "visibility",
+        "isPinned",
+        "reactionCount",
+        "likeCount",
+        "loveCount",
+        "hahaCount",
+        "wowCount",
+        "sadCount",
+        "angryCount",
+        "commentCount",
+        "shareCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostReaction": {
+      "title": "PostReaction",
+      "description": "User reaction on a post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "enum": ["like", "love", "haha", "wow", "sad", "angry"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["postId", "userId", "userName", "type", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "User comment on a post.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "postId", "authorId", "authorName", "authorAvatar", "text", "createdAt"]
+    },
+    "FollowRelation": {
+      "title": "FollowRelation",
+      "description": "Directed follow relationship between users.",
+      "type": "object",
+      "properties": {
+        "followerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "followingId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "followerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "followerAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "followingName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "followingAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "followerId",
+        "followingId",
+        "followerName",
+        "followerAvatar",
+        "followingName",
+        "followingAvatar",
+        "createdAt"
+      ]
+    },
+    "FriendshipRelation": {
+      "title": "FriendshipRelation",
+      "description": "Bidirectional friend request and accepted friendship.",
+      "type": "object",
+      "properties": {
+        "userIds": {
+          "type": "array"
+        },
+        "requesterId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requesterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "requesterAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "recipientAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userIds",
+        "requesterId",
+        "recipientId",
+        "requesterName",
+        "requesterAvatar",
+        "recipientName",
+        "recipientAvatar",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Live video broadcast attached to a user profile and post.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "hostAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "status": {
+          "type": "string",
+          "enum": ["live", "ended"]
+        },
+        "viewerCount": {
+          "type": "integer"
+        },
+        "vodUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "hostId",
+        "hostName",
+        "hostAvatar",
+        "title",
+        "status",
+        "viewerCount",
+        "vodUrl",
+        "postId",
+        "startedAt",
+        "updatedAt"
+      ]
+    },
+    "LiveMessage": {
+      "title": "LiveMessage",
+      "description": "Real-time chat comment inside a live video broadcast.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "streamId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "senderAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "streamId",
+        "senderId",
+        "senderName",
+        "senderAvatar",
+        "text",
+        "createdAt"
+      ]
+    },
+    "DiaryThread": {
+      "title": "DiaryThread",
+      "description": "Messenger-style private diary conversation thread between two profiles or within a user's own profile.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array"
+        },
+        "userAId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userAName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userAAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "userBId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userBName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userBAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "participantIds",
+        "userAId",
+        "userAName",
+        "userAAvatar",
+        "userBId",
+        "userBName",
+        "userBAvatar",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "messageCount",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DiaryMessage": {
+      "title": "DiaryMessage",
+      "description": "Private messenger message inside a profile DiaryThread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "threadId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "senderAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["none", "image", "video"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "threadId",
+        "senderId",
+        "senderName",
+        "senderAvatar",
+        "text",
+        "mediaType",
+        "mediaUrl",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public social profiles for registered users."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII records isolated per user."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Creator-managed moderator/admin role grants."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global platform control switches and creator domain managed by the creator."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "User feed posts including photos, videos, live streams, and shares."
+    },
+    "/posts/{postId}/reactions/{userId}": {
+      "schema": { "$ref": "#/entities/PostReaction" },
+      "description": "Reactions on a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on a post."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowRelation" },
+      "description": "Follow relationships between users."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/FriendshipRelation" },
+      "description": "Friend requests and accepted friendships."
+    },
+    "/liveStreams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStream" },
+      "description": "Live video broadcast sessions."
+    },
+    "/liveStreams/{streamId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/LiveMessage" },
+      "description": "Live chat messages during a broadcast."
+    },
+    "/diaryThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/DiaryThread" },
+      "description": "Messenger-style private diary conversation threads on user profiles."
+    },
+    "/diaryThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DiaryMessage" },
+      "description": "Private messages inside a profile diary thread."
+    }
+  }
+}
